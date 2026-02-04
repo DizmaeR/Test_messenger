@@ -6,7 +6,7 @@ from src.infrastructure.postgres.connection import Base
 
 
 class Message(Base):
-    __tablename__ = "Messages"
+    __tablename__ = "messages"
     id = Column(Integer, primary_key=True)
     chat_id = Column(Integer, ForeignKey("chats.id", ondelete="CASCADE"), nullable=False)
     text = Column(String(5000), nullable=False)
