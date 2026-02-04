@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: ${PG_USERNAME}
+      POSTGRES_PASSWORD: ${PG_PASSWORD}
+      POSTGRES_DB: ${PG_DATABASE}
+    ports:
+      - "${PG_PORT}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - Test_messenger_network
+
+  test_ucar:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    restart: always
+    ports:
+      - "${APP_PORT}:8000"
+    depends_on:
+      - postgres
+    networks:
+      - Test_messenger_network
+
+networks:
+  Test_messenger_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
