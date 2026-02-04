@@ -13,7 +13,7 @@ services:
     networks:
       - Test_messenger_network
 
-  test_ucar:
+  test_messenger:
     build:
       context: .
       dockerfile: Dockerfile
