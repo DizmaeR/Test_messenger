@@ -29,7 +29,7 @@ class MessageDBGateway:
         stmt = (
             select(Message)
             .where(Message.chat_id == chat_id)
-            .order_by(Message.created_at.desc())
+            .order_by(Message.created_at.asc())
             .limit(limit)
         )
         result = await self.session.execute(stmt)

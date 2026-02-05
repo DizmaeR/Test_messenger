@@ -11,10 +11,10 @@ class ChatDBGateway:
 
     async def get_current_chat(self, chat_id: int) -> ChatResponseDTO:
         result = await self.session.execute(select(Chat).where(Chat.id == chat_id))
-        incident: Chat = result.scalars().first()
-        if incident is None:
+        chat: Chat = result.scalars().first()
+        if chat is None:
             raise ChatNotFoundException()
-        return ChatResponseDTO(**incident.as_dict())
+        return ChatResponseDTO(**chat.as_dict())
 
     async def create_chat(self, chat_data: ChatCreateDTO) -> ChatResponseDTO:
         new_chat = Chat(
@@ -33,3 +33,7 @@ class ChatDBGateway:
             await self.session.commit()
         else:
             raise ChatNotFoundException()
+
+    async def exists(self, chat_id: int) -> bool:
+        result = await self.session.execute(select(Chat.id).where(Chat.id == chat_id))
+        return result.scalar() is not None
