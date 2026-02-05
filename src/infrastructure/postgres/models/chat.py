@@ -12,5 +12,8 @@ class Chat(Base):
     created_at = Column(DateTime, default=datetime.now, nullable=False)
 
     messages = relationship(
-        "Message", back_populates="chat", cascade="all, delete-orphan", passive_deletes=True
+        "Message",
+        back_populates="chat",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
     )

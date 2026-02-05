@@ -1,4 +1,8 @@
-from src.application.schemas.chat import ChatCreateDTO, ChatResponseDTO, ChatWithMessagesResponseDTO
+from src.application.schemas.chat import (
+    ChatCreateDTO,
+    ChatResponseDTO,
+    ChatWithMessagesResponseDTO,
+)
 from src.infrastructure.postgres.gateways.chat import ChatDBGateway
 from src.infrastructure.postgres.gateways.message import MessageDBGateway
 

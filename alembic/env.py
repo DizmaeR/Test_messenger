@@ -1,10 +1,10 @@
 from logging.config import fileConfig
-from sqlalchemy import create_engine
-from alembic import context
 
+from sqlalchemy import create_engine
+
+from alembic import context
 from src.core.config import env_settings
 from src.infrastructure.postgres.connection import Base
-
 from src.infrastructure.postgres.models import *
 
 DATABASE_URL = (
@@ -13,7 +13,7 @@ DATABASE_URL = (
 )
 config = context.config
 
-config.set_main_option('sqlalchemy.url', DATABASE_URL)
+config.set_main_option("sqlalchemy.url", DATABASE_URL)
 
 fileConfig(config.config_file_name)
 
@@ -42,7 +42,7 @@ def run_migrations_online():
             target_metadata=target_metadata,
             compare_type=True,
             compare_server_default=True,
-            render_as_batch=True
+            render_as_batch=True,
         )
 
         with context.begin_transaction():
